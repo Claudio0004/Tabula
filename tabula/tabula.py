@@ -210,8 +210,8 @@ class Tabula:
                 df_gen = _convert_text_to_tabular_data(text_data, df_gen)
 
                 # Remove rows with flawed numerical values
-                #for i_num_cols in self.num_cols:
-                #    df_gen = df_gen[pd.to_numeric(df_gen[i_num_cols], errors='coerce').notnull()]
+                for i_num_cols in self.num_cols:
+                    df_gen = df_gen[pd.to_numeric(df_gen[i_num_cols], errors='coerce').notnull()]
 
                 df_gen[self.num_cols] = df_gen[self.num_cols].astype(float)
 
